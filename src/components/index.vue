@@ -1,22 +1,21 @@
 <template>
   <section class="relative h-screen overflow-hidden">
     <!-- 背景图容器（可替换为自己的图片路径） -->
-    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://picsum.photos/id/1036/1920/1080');"></div>
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('/img/index.jpg');"></div>
     <!-- 背景叠加层（增强文字可读性） -->
     <div class="absolute inset-0 bg-black/50"></div>
 
 
     <!-- 导航栏：强化视觉层级与交互 -->
     <nav class="absolute top-0 left-0 right-0 flex justify-between items-center px-6 py-4 z-50 backdrop-blur-md bg-black/20 border-b border-white/10 transition-all duration-300">
-      <a href="#" class="text-white text-3xl font-bold font-playfair">SEASONS</a>
+      <router-link to="/spring" class="text-white text-3xl font-bold font-playfair">SEASONS</router-link>
       <div class="flex space-x-6">
-        <a href="#spring" class="text-white hover:text-green-300 transition-colors relative">spring</a>
-        <a href="#summer" class="text-white hover:text-yellow-300 transition-colors relative">summer</a>
+        <router-link to="/spring" class="text-white hover:text-green-300 transition-colors relative">spring</router-link>
+        <router-link to="/summer" class="text-white hover:text-blue-300 transition-colors relative">summer</router-link>
         <a href="#autumn" class="text-white hover:text-orange-300 transition-colors relative">autumn</a>
-        <a href="#winter" class="text-white hover:text-blue-300 transition-colors relative">winter</a>
+        <a href="#winter" class="text-white hover:text-blue-600 transition-colors relative">winter</a>
       </div>
     </nav>
-
 
     <!-- 核心文案区域：屏幕中心对齐 -->
     <div class="absolute inset-0 z-10 flex flex-col items-center justify-center text-white">
@@ -25,12 +24,11 @@
         Journey through the seasons and witness how time paints China with colors only nature can create.
       </p>
       <!-- 探索按钮：长方形样式 -->
-      <a
-        href="#spring"
+      <router-link to="/spring"
         class="inline-block border-2 border-white text-white text-xl font-bold px-8 py-3 hover:bg-white hover:text-black transition-all duration-300"
       >
         explore
-      </a>
+      </router-link>
     </div>
   </section>
 </template>
@@ -60,18 +58,19 @@ nav .flex a::after {
 }
 
 
+
 /* 为不同季节链接设置专属下划线颜色 */
-nav .flex a[href="#spring"]::after {
+nav .flex a[href="/spring"]::after { /* 新增这一行，匹配router-link生成的a标签 */
   background-color: #a7f3d0; /* 春绿色 */
 }
-nav .flex a[href="#summer"]::after {
-  background-color: #fde68a; /* 夏黄色 */
+nav .flex a[href="/summer"]::after {
+  background-color: #08c3f2; /* 夏黄色 */
 }
 nav .flex a[href="#autumn"]::after {
   background-color: #fcd34d; /* 秋橙色 */
 }
 nav .flex a[href="#winter"]::after {
-  background-color: #bfdbfe; /* 冬蓝色 */
+  background-color: #062af5; /* 冬蓝色 */
 }
 
 
@@ -79,8 +78,6 @@ nav .flex a[href="#winter"]::after {
 nav .flex a:hover::after {
   width: 100%;
 }
-
-
 
 
 /* 字体类定义 */
