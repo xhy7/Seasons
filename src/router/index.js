@@ -4,6 +4,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import Index from '../components/index.vue'
 import Spring from '../components/spring.vue'
 import Summer from '../components/summer.vue'
+import Explore from '../components/explore.vue'
 
 // 路由规则
 const routes = [
@@ -21,6 +22,11 @@ const routes = [
     path: '/summer', // 夏季页面路径
     name: 'Summer',
     component: Summer
+  },
+  {
+    path: '/explore', // 探索页面路径
+    name: 'Explore',
+    component: Explore
   },
 ]
 

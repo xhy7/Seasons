@@ -24,7 +24,7 @@
         Journey through the seasons and witness how time paints China with colors only nature can create.
       </p>
       <!-- 探索按钮：长方形样式 -->
-      <router-link to="/spring"
+      <router-link to="/explore"
         class="inline-block border-2 border-white text-white text-xl font-bold px-8 py-3 hover:bg-white hover:text-black transition-all duration-300"
       >
         explore

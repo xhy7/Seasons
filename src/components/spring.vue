@@ -26,7 +26,7 @@
         Next
       </button>
     </div>
-    <div class="container mx-auto px-4 py-25">
+    <div class="container mx-auto px-4 py-10">
       <div class="flex flex-col md:flex-row gap-8 items-start md:items-center">
         <!-- 左侧文字区：添加relative和z-10保持亮度，不受背景暗化影响 -->
         <div class="md:w-[40%] text-white bg-black/30 rounded-lg p-6 mt-10 md:mt-0 relative z-10">
@@ -139,39 +139,31 @@ const changeCurrentItem = (index) => {
   bgImage.value = imageList.value[index].src2; 
 };
 
+const scrollLeft = () => {
+  if (sliderRef.value) {
+    sliderRef.value.scrollBy({
+      left: -sliderRef.value.clientWidth,
+      behavior: 'smooth'
+    });
+  }
+};
+const scrollRight = () => {
+  if (sliderRef.value) {
+    sliderRef.value.scrollBy({
+      left: sliderRef.value.clientWidth,
+      behavior: 'smooth'
+    });
+  }
+};
 const handleScroll = () => {
   if (!sliderRef.value) return;
   const itemWidth = sliderRef.value.children[0]?.offsetWidth || 0;
-  // 取模运算：确保索引在 0 ~ imageList.length-1 之间循环
-  const activeIndex = Math.floor(sliderRef.value.scrollLeft / itemWidth) % imageList.value.length;
+  const activeIndex = Math.round(sliderRef.value.scrollLeft / itemWidth);
   if (activeIndex >= 0 && activeIndex < imageList.value.length) {
     changeCurrentItem(activeIndex);
   }
 };
 
-const scrollLeft = () => {
-  if (!sliderRef.value) return;
-  const itemWidth = sliderRef.value.children[0]?.offsetWidth || 0;
-  const maxScrollLeft = (imageList.value.length - 1) * itemWidth;
-  // 计算新的滚动位置：当前位置 - 一张图宽度，若小于0则跳转到最后一张的位置
-  const newScrollLeft = sliderRef.value.scrollLeft - itemWidth;
-  sliderRef.value.scrollTo({ 
-    left: newScrollLeft < 0 ? maxScrollLeft : newScrollLeft, 
-    behavior: 'smooth' 
-  });
-};
-
-const scrollRight = () => {
-  if (!sliderRef.value) return;
-  const itemWidth = sliderRef.value.children[0]?.offsetWidth || 0;
-  const maxScrollLeft = (imageList.value.length - 1) * itemWidth;
-  // 计算新的滚动位置：当前位置 + 一张图宽度，若超过最大值则跳转到第一张的位置
-  const newScrollLeft = sliderRef.value.scrollLeft + itemWidth;
-  sliderRef.value.scrollTo({ 
-    left: newScrollLeft > maxScrollLeft ? 0 : newScrollLeft, 
-    behavior: 'smooth' 
-  });
-};
 
 // 新增：Back按钮逻辑（返回浏览器上一页）
 const handleBack = () => {
