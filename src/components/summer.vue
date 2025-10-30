@@ -169,7 +169,7 @@ const handleBack = () => {
 // 新增：Next按钮逻辑（跳转到指定路由页面，需替换为你的实际路径）
 const handleNext = () => {
 
-   router.push({ path: '/summer' });
+   router.push({ path: '/autumn' });
 };
 
 
